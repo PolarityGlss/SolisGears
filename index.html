@@ -201,6 +201,55 @@ html[data-mode=dark] .seg [data-m=dark],html[data-mode=light] .seg [data-m=light
 .sws button:active,#tb:active{transform:scale(.88)}
 @media(hover:hover){#tb:hover{transform:scale(1.1) rotate(20deg);border-color:var(--pu)}.sws button:hover{transform:scale(1.15)}.xb:hover{color:var(--on)}}
 @media(max-width:760px){.hr{gap:.6rem}}
+
+/* tabs: sliding pill */
+.tabs{position:relative;display:flex;gap:.75rem}
+.tabs.dt{gap:.5rem;margin:1rem 0 .25rem}
+.tabs::before{content:"";position:absolute;left:0;top:0;height:100%;width:var(--w,0);transform:translateX(var(--x,0));border-radius:999px;background:linear-gradient(135deg,var(--pu),var(--pu2));box-shadow:0 6px 18px -6px rgba(var(--ac),.8);transition:transform .55s var(--sp),width .55s var(--e)}
+.tabs:not(.rdy)::before{transition:none}
+.tabs .chip{position:relative;z-index:1}
+.tabs .chip.on{background:none;border-color:transparent;box-shadow:none;animation:none}
+.pn{display:none}.pn.on{display:block;animation:fd .5s var(--e)}
+/* EQ profile */
+.eq{width:100%;height:auto;margin-top:.75rem;overflow:visible}
+.eq .gr line{stroke:var(--ln)}.eq .gr text{fill:var(--mid);font-size:10px}
+.eq .ar{fill:rgba(var(--ac),.16)}
+.eq .cv{fill:none;stroke:var(--pu3);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1}
+.pn.on .cv{animation:dr 1.3s var(--e) both}.pn.on .ar{animation:fo 1.3s ease both}
+@keyframes dr{from{stroke-dashoffset:1}}@keyframes fo{from{opacity:0}}
+.sg{display:inline-block;margin:.5rem 0;padding:.35rem .9rem;border:1px solid rgba(var(--ac3),.4);border-radius:999px;color:var(--pu3);font-weight:500;font-size:.9rem}
+.en{margin:.5rem 0}.en div{flex-direction:column;gap:.1rem}.en dd{text-align:left}
+.fn{color:var(--mid);font-size:.8rem}
+.shn{color:var(--pu3);font-weight:500;margin-top:.75rem}
+/* games */
+.gl{color:var(--mid);margin:-.25rem 0 1.25rem}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.gc{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:1.25rem;display:flex;flex-direction:column;gap:.5rem;animation:fd .55s var(--e) backwards;transition:transform .55s var(--e),border-color .3s,box-shadow .55s var(--e)}
+.gc h3{font-size:1.3rem;letter-spacing:-.02em;font-weight:600}
+.gc .gk{color:var(--pu3);font-size:.9rem;font-weight:500}
+.gc p{color:var(--mid);flex:1;margin-bottom:.5rem}
+.gc .btn{align-self:flex-start}
+@media(hover:hover){.gc:hover{transform:translateY(-6px);border-color:rgba(var(--ac3),.55);box-shadow:0 26px 50px -26px rgba(var(--ac),.6)}}
+@media(max-width:760px){.gg{grid-template-columns:1fr}}
+/* coming soon */
+.card.soon{align-items:center;justify-content:center;text-align:center;border-style:dashed;background:transparent;min-height:20rem}
+.card.soon p{flex:none;max-width:28ch}
+.eqb{display:flex;gap:5px;align-items:flex-end;height:2.2rem;margin-bottom:1rem}
+.eqb i{width:5px;height:55%;border-radius:3px;background:linear-gradient(var(--pu3),var(--pu));animation:eqb 1.2s ease-in-out infinite alternate}
+.eqb i:nth-child(2){animation-delay:-.4s}.eqb i:nth-child(3){animation-delay:-.8s}.eqb i:nth-child(4){animation-delay:-.2s}.eqb i:nth-child(5){animation-delay:-.6s}
+@keyframes eqb{from{height:20%}to{height:100%}}
+/* sound switch */
+.snd{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;color:var(--mid);cursor:pointer;position:relative}
+.snd input{position:absolute;opacity:0;pointer-events:none}
+.tg{width:2.4rem;height:1.4rem;border-radius:999px;background:var(--sf2);border:1px solid var(--ln);position:relative;transition:background .3s,border-color .3s}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:calc(1.4rem - 6px);height:calc(1.4rem - 6px);border-radius:50%;background:var(--mid);transition:transform .45s var(--sp),background .3s}
+.snd input:checked+.tg{background:rgba(var(--ac),.35);border-color:rgba(var(--ac3),.5)}
+.snd input:checked+.tg::after{transform:translateX(1rem);background:var(--pu3)}
+.snd input:focus-visible+.tg{outline:2px solid var(--pu);outline-offset:2px}
+/* scroll */
+nav a.on{color:var(--tx)}nav a.on::after{transform:scaleX(1);transform-origin:left}
+@keyframes rvl{from{opacity:0;transform:translateY(28px)}}
+@supports(animation-timeline:view()){.sh,.gl,.about>div,.cta .w>*,#fl details{animation:rvl linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
 </style>
 </head>
 <body>
@@ -211,8 +260,8 @@ html[data-mode=dark] .seg [data-m=dark],html[data-mode=light] .seg [data-m=light
 </div>
 <header><div class="w">
   <a class="logo" href="#top">Solis<span class="rd">Gears</span></a>
-  <div class="hr"><nav id="nv"><a href="#products">Products</a><a href="#about">About</a><a href="#faqs">FAQs</a></nav>
-  <div class="tw"><button id="tb" aria-label="Theme settings" aria-haspopup="true" aria-expanded="false"><i class="sw"></i></button><div id="tp" role="group" aria-label="Theme"><div class="seg" id="ms"><button data-m="dark" aria-pressed="true">Dark</button><button data-m="light" aria-pressed="false">Light</button></div><div class="sws" id="ts"><button data-t="purple" style="--s:124,58,237" aria-label="Purple" title="Purple"></button><button data-t="red" style="--s:220,38,38" aria-label="Red" title="Red"></button><button data-t="lime" style="--s:163,230,53" aria-label="Lime" title="Lime"></button><button data-t="blue" style="--s:37,99,235" aria-label="Blue" title="Blue"></button><button data-t="orange" style="--s:249,115,22" aria-label="Orange" title="Orange"></button></div></div></div><button id="mb" aria-expanded="false">Menu +</button></div>
+  <div class="hr"><nav id="nv"><a href="#products">Products</a><a href="#games">Games</a><a href="#about">About</a><a href="#faqs">FAQs</a></nav>
+  <div class="tw"><button id="tb" aria-label="Theme settings" aria-haspopup="true" aria-expanded="false"><i class="sw"></i></button><div id="tp" role="group" aria-label="Theme"><div class="seg" id="ms"><button data-m="dark" aria-pressed="true">Dark</button><button data-m="light" aria-pressed="false">Light</button></div><div class="sws" id="ts"><button data-t="purple" style="--s:124,58,237" aria-label="Purple" title="Purple"></button><button data-t="red" style="--s:220,38,38" aria-label="Red" title="Red"></button><button data-t="lime" style="--s:163,230,53" aria-label="Lime" title="Lime"></button><button data-t="blue" style="--s:37,99,235" aria-label="Blue" title="Blue"></button><button data-t="orange" style="--s:249,115,22" aria-label="Orange" title="Orange"></button></div><label class="snd"><span>Click sound</span><input type="checkbox" id="sn" checked><i class="tg"></i></label></div></div><button id="mb" aria-expanded="false">Menu +</button></div>
 </div></header>
 
 <main id="top">
@@ -229,12 +278,17 @@ html[data-mode=dark] .seg [data-m=dark],html[data-mode=light] .seg [data-m=light
   <div class="sh"><h2>Selected products</h2><span class="cnt" id="cnt"></span></div>
   <div class="bar">
     <input id="q" type="search" placeholder="Search by name, brand or driver" aria-label="Search products">
-    <button class="chip on" data-f="all">All</button>
-    <button class="chip" data-f="IEM">In-ear</button>
-    <button class="chip" data-f="Headphones">Over-ear</button>
+    <div class="tabs" id="ft"><button class="chip on" data-f="all">All</button><button class="chip" data-f="IEM">In-ear</button><button class="chip" data-f="Headphones">Over-ear</button></div>
   </div>
   <div class="grid" id="grid"></div>
   <p class="none" id="none" hidden>No products match your search.</p>
+</div></section>
+
+<section id="games"><div class="w">
+  <div class="sh"><h2>Built for competitive play</h2></div>
+  <p class="gl">Pick a platform to see where each product shines most.</p>
+  <div class="tabs" id="gt"><button class="chip on" data-g="m">Mobile games</button><button class="chip" data-g="p">PC games</button></div>
+  <div class="gg" id="gg"></div>
 </div></section>
 
 <section id="about"><div class="w about">
@@ -279,17 +333,17 @@ var P=[
   long:"The SIMGOT EW300 pairs a dynamic driver, a planar driver and a piezoelectric driver for a balanced, immersive sound. A tuning system, detachable nozzles and an ergonomic design make it a fit for both audiophiles and gamers.",
   specs:{Type:"In-ear monitor",Drivers:"1DD + 1 Planar + 1 PZT",Features:"Tuning system, detachable nozzles"},
   imgs:["ew3001","ew300hbb3-1","ew300dsp-1"],order:STORE+encodeURIComponent("SIMGOT EW300")},
- {id:"astral",cat:"IEM",brand:"Kiwi Ears",name:"Astral",stat:"7",unit:"drivers",tags:"Hybrid · Bioceramic · BA",
+ {id:"astral",price:18200,cat:"IEM",brand:"Kiwi Ears",name:"Astral",stat:"7",unit:"drivers",tags:"Hybrid · Bioceramic · BA",
   desc:"A 10mm bioceramic dynamic driver with six balanced armatures for studio-grade balance.",
   long:"Kiwi Ears Astral combines a 10mm bioceramic dynamic driver with six balanced armature drivers. Controlled sub-bass merges smoothly into a clear midrange and refined treble, so every detail is faithfully reproduced.",
   specs:{Type:"In-ear monitor",Drivers:"1DD (10mm bioceramic) + 6BA",Features:"Studio-grade balance"},
   imgs:["astral2-1","astral-1","astral3-1"],order:STORE+encodeURIComponent("Kiwi Ears Astral")},
- {id:"tea",cat:"IEM",brand:"XENNS Mangird",name:"Tea Pro 2024",stat:"8",unit:"drivers",tags:"Hybrid · Knowles BA",
+ {id:"tea",price:21490,cat:"IEM",brand:"XENNS Mangird",name:"Tea Pro 2024",stat:"8",unit:"drivers",tags:"Hybrid · Knowles BA",
   desc:"Dual dynamic drivers and upgraded Knowles armatures, tuned for precision.",
   long:"The XENNS Mangird Tea Pro builds on its predecessors with custom dual dynamic drivers and upgraded Knowles balanced armatures. It delivers deeper sub-bass, more textured mids and cleaner, more extended treble. Each unit is handcrafted and individually tested for accurate stereo balance.",
   specs:{Type:"In-ear monitor",Drivers:"2DD + 6BA",Features:"Medical-grade resin faceplate, aluminum alloy shell"},
   imgs:["tea4","tea2","tea"],order:STORE+encodeURIComponent("Mangird Tea Pro")},
- {id:"ep5",cat:"Headphones",brand:"SIMGOT",name:"EP5",stat:"50mm",unit:"driver",tags:"Over-ear · Wideband · 7.1",
+ {id:"ep5",price:4990,cat:"Headphones",brand:"SIMGOT",name:"EP5",stat:"50mm",unit:"driver",tags:"Over-ear · Wideband · 7.1",
   desc:"A 50mm ultra-magnetic wideband driver for studio-grade clarity, music and gaming.",
   long:"The SIMGOT EP5 delivers powerful, accurate sound with a 50mm driver and finely tuned acoustics. It offers studio-grade clarity, low-impedance drivability, comfortable ergonomics and optional 7.1 surround support.",
   specs:{Type:"Over-ear headphones",Drivers:"50mm ultra-magnetic wideband dynamic",Features:"Low impedance, optional 7.1 surround"},
@@ -321,7 +375,8 @@ function render(){
     '<label class="cmp"><input type="checkbox" data-c="'+p.id+'"'+(sel.indexOf(p.id)>-1?" checked":"")+'>Compare</label></div>';
     g.appendChild(c);
   });
-  $("#none").hidden=n>0;ANI=0;$("#cnt").textContent=n+(n===1?" product":" products");
+  if(filt==="all"&&!t){var z=document.createElement("article");z.className="card soon"+(ANI?" in":"");if(ANI)z.style.animationDelay=n*70+"ms";z.innerHTML='<div class="eqb"><i></i><i></i><i></i><i></i><i></i></div><h3>More products coming soon</h3><p>New in-ear monitors and headphones are on the way. Check back soon.</p>';g.appendChild(z)}
+  $("#none").hidden=n>0;ANI=0;$("#cnt").textContent=n+(n===1?" product":" products")+", more coming soon";
 }
 function tray(){var s=sel.length;$("#tray").classList.toggle("show",s>0);$("#tn").textContent=s+" selected";$("#tg").disabled=s<2;$("#tg").style.opacity=s<2?.4:1}
 function find(id){return P.filter(function(p){return p.id===id})[0]}
@@ -329,8 +384,8 @@ function open(id){
   var p=find(id),d=$("#dl");
   d.innerHTML='<button class="xb" aria-label="Close">✕</button><div class="dg"><div><div class="tile" id="mt" style="cursor:default">'+im(p.imgs[0],p.name)+'</div><div class="th">'+
   p.imgs.map(function(i,k){return '<button class="'+(k?"":"on")+'" data-i="'+i+'" data-a="'+p.name+'">'+im(i,"View "+(k+1))+'</button>'}).join("")+'</div></div>'+
-  '<div><div class="cat" style="margin-top:0">'+p.brand+'</div><h2>'+p.name+'</h2><div class="pt">'+(pr(p)||'<span style="color:var(--mid);font-size:1rem;font-weight:400">See store price</span>')+'</div><p style="color:var(--mid);margin-top:.75rem">'+p.long+'</p><dl>'+
-  Object.keys(p.specs).map(function(k){return '<div><dt>'+k+'</dt><dd>'+p.specs[k]+'</dd></div>'}).join("")+'</dl><div class="row"><a class="btn p" href="'+p.order+'" target="_blank" rel="noopener">Order now</a></div></div></div>';
+  '<div><div class="cat" style="margin-top:0">'+p.brand+'</div><h2>'+p.name+'</h2><div class="pt">'+(pr(p)||'<span style="color:var(--mid);font-size:1rem;font-weight:400">See store price</span>')+'</div><div class="tabs dt" id="dt"><button class="chip on" data-p="a">Overview</button><button class="chip" data-p="e">EQ profile</button></div><div class="pn on" id="pa"><p style="color:var(--mid);margin-top:.75rem">'+p.long+'</p><dl>'+
+  Object.keys(p.specs).map(function(k){return '<div><dt>'+k+'</dt><dd>'+p.specs[k]+'</dd></div>'}).join("")+'</dl>'+shine(p)+'</div><div class="pn" id="pe">'+eqHTML(p)+'</div><div class="row" style="margin-top:1.25rem"><a class="btn p" href="'+p.order+'" target="_blank" rel="noopener">Order now</a></div></div></div>';
   d.showModal();pop(d);
 }
 function compare(){
@@ -351,8 +406,8 @@ function init(){
   ANI=1;render();faqs();
 }
 $("#q").addEventListener("input",render);$("#fq").addEventListener("input",faqs);
-document.querySelectorAll(".chip").forEach(function(b){b.addEventListener("click",function(){
-  document.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on");filt=b.dataset.f;ANI=1;render()})});
+document.querySelectorAll("#ft .chip").forEach(function(b){b.addEventListener("click",function(){
+  document.querySelectorAll("#ft .chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on");slide($("#ft"));filt=b.dataset.f;ANI=1;render()})});
 $("#grid").addEventListener("click",function(e){var o=e.target.closest("[data-o]");if(o){FROM=o.closest(".card").querySelector(".tile");open(o.dataset.o)}});
 $("#grid").addEventListener("change",function(e){
   var id=e.target.dataset.c;if(!id)return;
@@ -370,7 +425,7 @@ $("#nv").addEventListener("click",function(e){if(e.target.tagName==="A"){this.cl
 /* motion helpers */
 var ANI=0,FROM=null,E="cubic-bezier(.22,1,.36,1)",RM=function(){return matchMedia("(prefers-reduced-motion:reduce)").matches};
 function pop(d){
-  var f=FROM;FROM=null;if(!d.animate||RM())return;
+  slideAll();var f=FROM;FROM=null;if(!d.animate||RM())return;
   var b=d.getBoundingClientRect(),k=[{opacity:0,transform:"translateY(24px) scale(.94)"},{opacity:1,transform:"none"}];
   if(f&&f.isConnected){var a=f.getBoundingClientRect();k[0].transform="translate("+(a.left+a.width/2-b.left-b.width/2)+"px,"+(a.top+a.height/2-b.top-b.height/2)+"px) scale("+Math.max(.35,Math.min(.9,a.width/b.width))+")"}
   d.animate(k,{duration:620,easing:E})
@@ -416,6 +471,95 @@ $("#ts").addEventListener("click",function(e){var b=e.target.closest("button");i
 $("#tb").addEventListener("click",function(){tp(!$("#tp").classList.contains("open"))});
 document.addEventListener("click",function(e){if(!e.target.closest(".tw"))tp(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")tp(false)});
+/* eq, games, sound, scroll, tabs */
+var EQF=["30","80","200","500","1.2k","3k","6k","12k"],
+EQ={astral:[9,7,2,0,1,3,5,3],tea:[6,4,2,1,0,2,0,-1],ew300:[6,5,3,0,0,2,3,2],ep5:[5,5,2,0,1,3,0,-2]},
+EQN={
+ astral:["Sub-bass shelf, U-shaped","A 9 dB sub-bass shelf gives explosions and engines real weight.","Flat and natural, so voice chat and callouts stay clear.","Sparkling peaks add air and stage width. Some ear tips can make it sharp."],
+ tea:["Warm and balanced","Strong sub-bass extension with a tight, textured punch.","Lush, natural timbre with plenty of body.","Smooth and non-fatiguing, easy to wear for long sessions."],
+ ew300:["Warm and punchy","Elevated, punchy low end with body.","Warm and forgiving. The gold nozzle is warmer, the silver nozzle more balanced.","Extended by the planar and piezo drivers, with a softer upper range on the gold nozzle."],
+ ep5:["Harman-leaning with a mild bass lift","About 5 dB of bass emphasis over the mids.","Clean and natural, with good imaging for a closed-back design.","A touch relaxed, which keeps long sessions comfortable."]},
+GM={
+ m:[["Mobile Legends: Bang Bang","MOBA","ew300","Punchy bass gives skills and team fights weight, while the planar and piezo drivers keep cues crisp."],
+    ["Call of Duty: Mobile","FPS","astral","Flat mids and sparkling treble make footsteps and reloads easy to place, and the sub-bass shelf adds weight to gunfire."],
+    ["PUBG Mobile","Battle royale","tea","Good imaging and separation for tracking distant shots, with a smooth treble that stays comfortable through long matches."]],
+ p:[["Valorant","Tactical FPS","astral","Precise imaging and a detailed top end help you read footsteps and ability cues through the noise."],
+    ["Apex Legends","Battle royale","tea","Strong sub-bass makes abilities and explosions land, and the lush mids keep squad comms natural."],
+    ["Counter-Strike 2","Tactical FPS","ep5","A wide stage for a closed-back design, plus FPS and 7.1 modes on the optional GEW1 sound card."]]};
+function slide(t){var a=t.querySelector(".on");if(!a)return;t.style.setProperty("--x",a.offsetLeft+"px");t.style.setProperty("--w",a.offsetWidth+"px");
+  if(!t.classList.contains("rdy"))requestAnimationFrame(function(){requestAnimationFrame(function(){t.classList.add("rdy")})})}
+function slideAll(){document.querySelectorAll(".tabs").forEach(slide)}
+function shine(p){var r=[];["m","p"].forEach(function(k){GM[k].forEach(function(g){if(g[2]===p.id)r.push(g[0])})});return r.length?'<p class="shn">Shines in: '+r.join(", ")+'</p>':''}
+function eqHTML(p){
+  var v=EQ[p.id],n=EQN[p.id],W=420,H=170,L=28,R=8,T=12,B=26,pw=W-L-R,ph=H-T-B,mn=-4,mx=12,
+  X=function(i){return L+i*pw/(v.length-1)},Y=function(d){return T+(mx-d)*ph/(mx-mn)},
+  q=v.map(function(d,i){return [X(i),Y(d)]}),d="M"+q[0][0]+","+q[0][1];
+  for(var i=0;i<q.length-1;i++){var a=q[i-1]||q[i],b=q[i],c=q[i+1],e=q[i+2]||c;
+    d+=" C"+(b[0]+(c[0]-a[0])/6)+","+(b[1]+(c[1]-a[1])/6)+" "+(c[0]-(e[0]-b[0])/6)+","+(c[1]-(e[1]-b[1])/6)+" "+c[0]+","+c[1]}
+  var gr=[0,4,8,12].map(function(g){return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(g)+'" y2="'+Y(g)+'"/><text x="'+(L-6)+'" y="'+(Y(g)+3)+'" text-anchor="end">'+(g>0?"+"+g:g)+'</text>'}).join("")+
+    EQF.map(function(f,i){return '<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle">'+f+'</text>'}).join("");
+  return '<svg class="eq" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Approximate EQ profile of '+p.name+'"><g class="gr">'+gr+'</g><path class="ar" d="'+d+' L'+X(v.length-1)+','+Y(0)+' L'+X(0)+','+Y(0)+' Z"/><path class="cv" pathLength="1" d="'+d+'"/></svg>'+
+  '<div class="sg">'+n[0]+'</div><dl class="en"><div><dt>Bass</dt><dd>'+n[1]+'</dd></div><div><dt>Mids</dt><dd>'+n[2]+'</dd></div><div><dt>Treble</dt><dd>'+n[3]+'</dd></div></dl><p class="fn">Approximate tonal shape in dB (Hz along the bottom), based on published reviews and maker descriptions. It is not a lab measurement, and ear tips and fit change what you hear.</p>'
+}
+function games(k){$("#gg").innerHTML=GM[k].map(function(g,i){var p=find(g[2]);return '<article class="gc" style="animation-delay:'+i*80+'ms"><div class="gk">'+g[1]+'</div><h3>'+g[0]+'</h3><p>'+g[3]+'</p><button class="btn" data-o="'+p.id+'">Best with '+p.name+'</button></article>'}).join("")}
+$("#gt").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;this.querySelectorAll(".chip").forEach(function(x){x.classList.toggle("on",x===b)});slide(this);games(b.dataset.g)});
+$("#gg").addEventListener("click",function(e){var b=e.target.closest("[data-o]");if(b){FROM=b.closest(".gc");open(b.dataset.o)}});
+$("#dl").addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(!b)return;var t=b.parentNode;
+  t.querySelectorAll(".chip").forEach(function(x){x.classList.toggle("on",x===b)});slide(t);
+  this.querySelectorAll(".pn").forEach(function(x){x.classList.toggle("on",x.id==="p"+b.dataset.p)})});
+games("m");slideAll();if(document.fonts)document.fonts.ready.then(slideAll);addEventListener("resize",slideAll);
+
+/* thock click sound */
+var AC,SND=(function(){try{return localStorage.getItem("sg-snd")!=="0"}catch(e){return true}})();
+function thock(){
+  if(!SND)return;
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+    var t=AC.currentTime,k=.94+Math.random()*.12,o=AC.createOscillator(),g=AC.createGain();
+    o.type="sine";o.frequency.setValueAtTime(230*k,t);o.frequency.exponentialRampToValueAtTime(78*k,t+.09);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.55,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.2);
+    o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.22);
+    var len=AC.sampleRate*.04|0,nb=AC.createBuffer(1,len,AC.sampleRate),d=nb.getChannelData(0);
+    for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.5);
+    var ns=AC.createBufferSource(),f=AC.createBiquadFilter(),ng=AC.createGain();
+    ns.buffer=nb;f.type="bandpass";f.frequency.value=1100*k;f.Q.value=.8;ng.gain.value=.35;
+    ns.connect(f);f.connect(ng);ng.connect(AC.destination);ns.start(t)
+  }catch(e){}
+}
+$("#sn").checked=SND;
+$("#sn").addEventListener("change",function(){SND=this.checked;try{localStorage.setItem("sg-snd",SND?"1":"0")}catch(e){}if(SND)thock()});
+document.addEventListener("pointerdown",function(e){if(e.button===0)thock()},true);
+document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&!e.repeat&&e.target.closest&&e.target.closest("button,a,summary"))thock()},true);
+
+/* fluid scroll */
+(function(){
+  var secs=["products","games","about","faqs"].map(function(i){return document.getElementById(i)}),links=document.querySelectorAll("#nv a");
+  function spy(){var y=scrollY+innerHeight*.35,c="";secs.forEach(function(s){if(s.offsetTop<=y)c=s.id});links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+c)})}
+  addEventListener("scroll",spy,{passive:true});spy();
+  if(RM())return;
+  var sy=scrollY,ty=sy,raf=0,tw=0,mx=function(){return document.documentElement.scrollHeight-innerHeight},ez=function(t){return 1-Math.pow(1-t,4)};
+  function step(){sy+=(ty-sy)*.11;if(Math.abs(ty-sy)<.4){sy=ty;raf=0}else raf=requestAnimationFrame(step);scrollTo({top:sy,behavior:"instant"})}
+  function go(y){
+    cancelAnimationFrame(raf);raf=0;cancelAnimationFrame(tw);
+    var a=scrollY,c=Math.max(0,Math.min(mx(),y))-a,t0=performance.now(),du=Math.min(1400,500+Math.abs(c)*.35);
+    (function f(n){var p=Math.min(1,(n-t0)/du);scrollTo({top:a+c*ez(p),behavior:"instant"});if(p<1)tw=requestAnimationFrame(f);else{tw=0;sy=ty=scrollY}})(t0)
+  }
+  addEventListener("wheel",function(e){
+    if(e.ctrlKey||document.querySelector("dialog[open]")||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+    e.preventDefault();
+    if(tw){cancelAnimationFrame(tw);tw=0}
+    if(!raf)sy=ty=scrollY;
+    ty=Math.max(0,Math.min(mx(),ty+e.deltaY*(e.deltaMode===1?34:1)));
+    if(!raf)raf=requestAnimationFrame(step)
+  },{passive:false});
+  addEventListener("scroll",function(){if(!raf&&!tw)sy=ty=scrollY},{passive:true});
+  document.addEventListener("click",function(e){
+    var a=e.target.closest('a[href^="#"]');if(!a||a.getAttribute("href").length<2)return;
+    var el=document.querySelector(a.getAttribute("href"));if(!el)return;
+    e.preventDefault();go(el.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0));
+    try{history.replaceState(null,"",a.getAttribute("href"))}catch(x){}
+  })
+})();
 init();
 </script>
 </body>
