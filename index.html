@@ -1215,7 +1215,7 @@ html[data-theme=mono][data-mode=light] {
   position: absolute;
   right: 0;
   top: calc(100% + .7rem);
-  width: 15rem;
+  width: 19rem;
   padding: 1rem;
   border: 1px solid var(--ln);
   border-radius: 16px;
@@ -1586,59 +1586,6 @@ html[data-mode=light] .seg [data-m=light] {
 }
 
 /* sound switch */
-.snd {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 1rem;
-  color: var(--mid);
-  cursor: pointer;
-  position: relative;
-}
-
-.snd input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.tg {
-  width: 2.4rem;
-  height: 1.4rem;
-  border-radius: 999px;
-  background: var(--sf2);
-  border: 1px solid var(--ln);
-  position: relative;
-  transition: background .3s, border-color .3s;
-}
-
-.tg::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: calc(1.4rem - 6px);
-  height: calc(1.4rem - 6px);
-  border-radius: 50%;
-  background: var(--mid);
-  transition: transform .45s var(--sp), background .3s;
-}
-
-.snd input:checked+.tg {
-  background: rgba(var(--ac), .35);
-  border-color: rgba(var(--ac3), .5);
-}
-
-.snd input:checked+.tg::after {
-  transform: translateX(1rem);
-  background: var(--pu3);
-}
-
-.snd input:focus-visible+.tg {
-  outline: 2px solid var(--pu);
-  outline-offset: 2px;
-}
-
 /* scroll */
 nav a.on {
   color: var(--tx);
@@ -1667,13 +1614,29 @@ nav a.on::after {
     animation-range: entry 0% entry 45%;
   }
 }
+.snd {
+  margin: 1rem 0 .5rem;
+  color: var(--mid);
+  font-size: .85rem;
+}
+
+.tabs.sx {
+  gap: .25rem;
+}
+
+.tabs.sx .chip {
+  flex: 1 1 auto;
+  padding: .4rem .55rem;
+  font-size: .8rem;
+  white-space: nowrap;
+}
 </style>
 </head>
 <body>
 <header><div class="w">
   <a class="logo" href="#top">Solis<span class="rd">Gears</span></a>
   <div class="hr"><nav id="nv"><a href="#products">Products</a><a href="#games">Games</a><a href="#about">About</a><a href="#faqs">FAQs</a></nav>
-  <div class="tw"><button id="tb" aria-label="Theme settings" aria-haspopup="true" aria-expanded="false"><i class="sw"></i></button><div id="tp" role="group" aria-label="Theme"><div class="seg" id="ms"><button data-m="dark" aria-pressed="true">Dark</button><button data-m="light" aria-pressed="false">Light</button></div><div class="sws" id="ts"><button data-t="purple" style="--s:124,58,237" aria-label="Purple" title="Purple"></button><button data-t="red" style="--s:220,38,38" aria-label="Red" title="Red"></button><button data-t="lime" style="--s:163,230,53" aria-label="Lime" title="Lime"></button><button data-t="blue" style="--s:37,99,235" aria-label="Blue" title="Blue"></button><button data-t="orange" style="--s:249,115,22" aria-label="Orange" title="Orange"></button><button data-t="pink" style="--s:219,39,119" aria-label="Pink" title="Pink"></button><button data-t="cyan" style="--s:34,211,238" aria-label="Cyan" title="Cyan"></button><button data-t="gold" style="--s:250,204,21" aria-label="Gold" title="Gold"></button><button data-t="mono" style="--s:128,128,128" aria-label="Black" title="Black"></button></div><label class="snd"><span>Click sound</span><input type="checkbox" id="sn" checked><i class="tg"></i></label></div></div><button id="mb" aria-expanded="false">Menu +</button></div>
+  <div class="tw"><button id="tb" aria-label="Theme settings" aria-haspopup="true" aria-expanded="false"><i class="sw"></i></button><div id="tp" role="group" aria-label="Theme"><div class="seg" id="ms"><button data-m="dark" aria-pressed="true">Dark</button><button data-m="light" aria-pressed="false">Light</button></div><div class="sws" id="ts"><button data-t="purple" style="--s:124,58,237" aria-label="Purple" title="Purple"></button><button data-t="red" style="--s:220,38,38" aria-label="Red" title="Red"></button><button data-t="lime" style="--s:163,230,53" aria-label="Lime" title="Lime"></button><button data-t="blue" style="--s:37,99,235" aria-label="Blue" title="Blue"></button><button data-t="orange" style="--s:249,115,22" aria-label="Orange" title="Orange"></button><button data-t="pink" style="--s:219,39,119" aria-label="Pink" title="Pink"></button><button data-t="cyan" style="--s:34,211,238" aria-label="Cyan" title="Cyan"></button><button data-t="gold" style="--s:250,204,21" aria-label="Gold" title="Gold"></button><button data-t="mono" style="--s:128,128,128" aria-label="Black" title="Black"></button></div><div class="snd">Click sound</div><div class="tabs sx" id="ss"><button class="chip" data-s="off">Off</button><button class="chip on" data-s="creamy">Creamy</button><button class="chip" data-s="thocky">Thocky</button><button class="chip" data-s="osu">Osu click</button></div></div></div><button id="mb" aria-expanded="false">Menu +</button></div>
 </div></header>
 
 <main id="top">
@@ -1922,15 +1885,27 @@ $("#dl").addEventListener("click",function(e){var b=e.target.closest("[data-p]")
   this.querySelectorAll(".pn").forEach(function(x){x.classList.toggle("on",x.id==="p"+b.dataset.p)})});
 games("m");slideAll();if(document.fonts)document.fonts.ready.then(slideAll);addEventListener("resize",slideAll);
 
-/* creamy keyboard sound: a soft "thock" on press, a light "clack" on release */
-var SND=(function(){try{return localStorage.getItem("sg-snd")!=="0"}catch(e){return true}})();
+/* click sounds: three kits, played only on real controls */
+var SOUNDS={
+  /* layers: tones [from Hz, to Hz, seconds, level, attack, wave], puffs [filter, Hz, Q, seconds, level, attack] */
+  creamy:{wet:.32,
+    down:{tones:[[240,130,.2,.5,.012],[480,260,.1,.08,.01,"triangle"]],puffs:[["lowpass",900,.5,.09,.35,.008],["bandpass",1600,.9,.03,.05,.004]]},
+    up:{tones:[[280,200,.06,.08,.006]],puffs:[["lowpass",1200,.6,.04,.08,.004]]}},
+  thocky:{wet:.2,
+    down:{tones:[[150,62,.3,.75,.006],[300,130,.15,.12,.005,"triangle"]],puffs:[["lowpass",480,.9,.09,.6,.003],["bandpass",2100,1.1,.025,.08,.002]]},
+    up:{tones:[[220,150,.08,.16,.004]],puffs:[["bandpass",1700,1.3,.04,.1,.002]]}},
+  osu:{wet:.08,
+    down:{tones:[[1250,620,.09,.38,.002],[2500,1500,.05,.12,.001,"triangle"],[220,140,.06,.18,.002]],puffs:[["highpass",3800,.7,.035,.22,.001]]}}
+},
+SOUND_KEY="sg-sound",
+SND=(function(){try{var v=localStorage.getItem(SOUND_KEY);if(v==="off"||SOUNDS[v])return v;return localStorage.getItem("sg-snd")==="0"?"off":"creamy"}catch(e){return"creamy"}})();
 var Keys=(function(){
-  var ctx,bus,noise,last=0;
+  var ctx,bus,wet,noise,last=0;
   function init(){
     ctx=new(window.AudioContext||window.webkitAudioContext)();
-    var comp=ctx.createDynamicsCompressor(),room=ctx.createConvolver(),wet=ctx.createGain(),n=ctx.sampleRate*.18|0,ir=ctx.createBuffer(2,n,ctx.sampleRate);
+    var comp=ctx.createDynamicsCompressor(),room=ctx.createConvolver(),n=ctx.sampleRate*.18|0,ir=ctx.createBuffer(2,n,ctx.sampleRate);
     for(var c=0;c<2;c++){var d=ir.getChannelData(c);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}
-    room.buffer=ir;wet.gain.value=.22;bus=ctx.createGain();bus.gain.value=.9;
+    wet=ctx.createGain();room.buffer=ir;bus=ctx.createGain();bus.gain.value=.9;
     bus.connect(comp);bus.connect(room);room.connect(wet);wet.connect(comp);comp.connect(ctx.destination);
     var len=ctx.sampleRate*.1|0;noise=ctx.createBuffer(1,len,ctx.sampleRate);
     var nd=noise.getChannelData(0);for(var j=0;j<len;j++)nd[j]=Math.random()*2-1
@@ -1947,31 +1922,37 @@ var Keys=(function(){
     env(g,t,peak,att,dur);s.connect(f);f.connect(g);g.connect(bus);s.start(t);s.stop(t+dur+.02)
   }
   function play(down){
-    if(!SND)return;
+    var kit=SOUNDS[SND],set=kit&&(down?kit.down:kit.up);if(!set)return;
     try{
       if(!ctx)init();if(ctx.state==="suspended")ctx.resume();
       var t=ctx.currentTime;if(t-last<.025)return;last=t;
       var k=.95+Math.random()*.1,v=.85+Math.random()*.3;
-      if(down){
-        tone(t,185*k,82*k,.26,.62*v,.008);
-        tone(t,370*k,164*k,.12,.1*v,.006,"triangle");
-        puff(t,"lowpass",620*k,.7,.07,.5*v,.004);
-        puff(t,"bandpass",2300*k,1.1,.03,.1*v,.002)
-      }else{
-        tone(t,300*k,190*k,.07,.14*v,.004);
-        puff(t,"bandpass",1900*k,1.3,.04,.12*v,.002)
-      }
+      wet.gain.setTargetAtTime(kit.wet,t,.01);
+      (set.tones||[]).forEach(function(a){tone(t,a[0]*k,a[1]*k,a[2],a[3]*v,a[4],a[5])});
+      (set.puffs||[]).forEach(function(a){puff(t,a[0],a[1]*k,a[2],a[3],a[4]*v,a[5])})
     }catch(e){}
   }
   return{down:function(){play(true)},up:function(){play(false)}}
 })();
-function keyAction(e){return(e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest("button,a,summary")}
-$("#sn").checked=SND;
-$("#sn").addEventListener("change",function(){SND=this.checked;try{localStorage.setItem("sg-snd",SND?"1":"0")}catch(e){}if(SND)Keys.down()});
-document.addEventListener("pointerdown",function(e){if(e.button===0)Keys.down()},true);
-document.addEventListener("pointerup",function(e){if(e.button===0)Keys.up()},true);
+/* only real controls make a sound: buttons, links, tabs, summaries, checkboxes and clickable tiles */
+var CONTROLS="button:not(:disabled),a[href],summary,label,input[type=checkbox],[role=button],[data-o]";
+function control(e){return e.target.closest?e.target.closest(CONTROLS):null}
+function silent(e){return e.target.closest&&e.target.closest("#ss")}
+function keyAction(e){return(e.key==="Enter"||e.key===" ")&&control(e)&&!silent(e)}
+var armed=false;
+document.addEventListener("pointerdown",function(e){armed=e.button===0&&!!control(e)&&!silent(e);if(armed)Keys.down()},true);
+document.addEventListener("pointerup",function(){if(armed){armed=false;Keys.up()}},true);
+document.addEventListener("pointercancel",function(){armed=false},true);
 document.addEventListener("keydown",function(e){if(!e.repeat&&keyAction(e))Keys.down()},true);
 document.addEventListener("keyup",function(e){if(keyAction(e))Keys.up()},true);
+function setSound(v,preview){
+  SND=v;try{localStorage.setItem(SOUND_KEY,v)}catch(e){}
+  document.querySelectorAll("#ss .chip").forEach(function(b){var on=b.dataset.s===v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  slide($("#ss"));
+  if(preview){Keys.down();setTimeout(Keys.up,90)}
+}
+$("#ss").addEventListener("click",function(e){var b=e.target.closest(".chip");if(b)setSound(b.dataset.s,true)});
+setSound(SND,false);
 
 /* fluid scroll */
 (function(){
